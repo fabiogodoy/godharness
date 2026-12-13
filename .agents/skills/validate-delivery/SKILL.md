@@ -50,6 +50,7 @@ As exigências de build, testes de aplicação e ambiente executado, inclusive n
 13. **Validar evidências** — screenshots, vídeos, logs, testes, build. Sem evidência, não considerar validado.
 14. **Validar reintegração na main** — quando a entrega usar branch própria, confirmar com evidência de Git que a branch foi atualizada com `origin/main` antes do merge final, que o commit final pertence à `main` local, e que `origin/main` foi atualizada. Ver `$reintegrar-main`.
 15. **Validar `$ub-mode`** — conferir a Implementation Review e evidências dos gates contra `.ai/context/testing-standards.md`. Exigir estado, resultado ou justificativa e limitações; gate obrigatório ausente/falho reprova sem exceção expressamente aprovada e registrada. Documentar gates não configurados/não aplicáveis e testes impraticáveis sem inventar aprovação.
+16. **Validar `$ux-ui`** — quando houver impacto na interface, conferir as decisões e os critérios no PRD e a evidência da revisão pós-testes. Confirmar a correção dos achados no escopo, a nova execução dos testes afetados e a conferência do candidato final se a integração mudou a experiência validada. Revisão pendente, achado aberto no escopo ou evidência insuficiente reprova.
 
 ---
 
@@ -69,6 +70,7 @@ Intent, PRD, RF, RN, Segurança, Multi-Tenancy (quando aplicável), Build, Teste
 * [ ] E2E executado quando aplicável
 * [ ] Aplicação executada
 * [ ] Evidências coletadas
+* [ ] UX/UI prevista no PRD e verificada após os testes, quando aplicável
 * [ ] Branch de entrega mesclada na `main`, quando aplicável
 * [ ] `origin/main` publicada com o merge final, quando aplicável
 

@@ -175,15 +175,19 @@ Condição. Comportamento esperado.
 
 # UX / Interface
 
+Preencher com `$ux-ui` antes de fechar o PRD quando a entrega afetar uma interface web ou mobile.
+
 ## Objetivo
 
-Descrever a experiência esperada.
+Descrever perfil, ponto de entrada, tarefa e resultado esperado.
 
-## Alterações de Tela
+## Navegação, telas e componentes
 
-## Mensagens
+## Estados e mensagens
 
 ## Responsividade / Acessibilidade
+
+## Critérios de aceite da jornada
 
 ---
 

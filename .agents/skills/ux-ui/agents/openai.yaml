@@ -1,0 +1,4 @@
+interface:
+  display_name: "UX e UI"
+  short_description: "Projete e revise interfaces web e mobile"
+  default_prompt: "Use $ux-ui para revisar ou projetar esta interface, considerando a jornada do usuário e a identidade do produto."

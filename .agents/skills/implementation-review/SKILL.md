@@ -79,7 +79,7 @@ Status (APROVADO / APROVADO COM RESSALVAS / REPROVADO), justificativa, recomenda
 
 ## Próxima Etapa
 
-Se aprovado, executar `$security-review` e `$observability-review`, e então `$validate-delivery`.
+Se aprovado, executar a revisão da interface com `$ux-ui` quando aplicável, conforme AGENTS.md. Prosseguir com `$security-review` e `$observability-review`, seguidas de `$reintegrar-main` e `$validate-delivery`.
 
 ---
 

@@ -26,6 +26,8 @@ As alterações da entrega atual pertencem à `main` local e a `origin/main`. Pe
 4. Integrar a branch na `main`, validar conflitos, executar novamente as validações proporcionais quando necessário e executar `git push origin main`.
 5. Se a entrega foi feita diretamente na `main` (projetos pequenos, sem branch protegida — ver decisão do bootstrap em `AGENTS.md`), commitar somente seus arquivos e enviar `git push origin main`.
 
+Se a integração com a `origin/main` ou o merge na `main` local alterar a experiência validada, repetir `$ux-ui` e os testes afetados no candidato final antes de enviar a `main`. Em caso de achado no escopo, tratar a correção na branch de entrega e repetir as verificações afetadas.
+
 ## Worktree com pendências externas
 
 Pendências externas não bloqueiam esta etapa. Se impedirem checkout/merge na cópia principal, usar um worktree temporário criado a partir de `origin/main` para a integração, sem mover, apagar ou stashear alterações externas. Remover apenas o worktree temporário criado por esta execução após a integração bem-sucedida.

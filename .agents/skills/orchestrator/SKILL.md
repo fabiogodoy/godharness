@@ -34,7 +34,7 @@ Entendimento ($grilling, direto ou via $grill-me para pedidos não técnicos)
   ↓
 Intent ($create-intent)
   ↓
-PRD ($create-prd)
+PRD ($create-prd, com $ux-ui antes de fechar quando houver impacto na interface)
   ↓
 Impact Analysis ($impact-analysis)
   ↓
@@ -51,6 +51,8 @@ Implementação ($ub-mode)
 Testes ($generate-tests, executados de verdade)
   ↓
 Implementation Review ($implementation-review)
+  ↓
+Revisão da interface implementada ($ux-ui, quando aplicável)
   ↓
 Security Review ($security-review)
   ↓
@@ -84,7 +86,7 @@ Após a confirmação, executar `$create-intent`. Resultado esperado: `intent/<s
 
 ## Etapa 2 — PRD
 
-Executar `$create-prd`. Resultado esperado: `intent/<slug>_prd.md`.
+Executar `$create-prd`, com `$ux-ui` antes de fechar o PRD quando a entrega criar ou alterar uma interface web ou mobile, inclusive por mudança no backend. Resultado esperado: `intent/<slug>_prd.md`.
 
 ## Etapa 3 — Impact Analysis
 
@@ -134,11 +136,15 @@ Executar unitários, integração e E2E conforme o Test Plan. Se houver teste de
 
 ## Etapa 12 — Reviews Pós-Implementação
 
-Executar, nesta ordem: `$implementation-review`, `$security-review`, `$observability-review`.
+Executar `$implementation-review`. Quando a entrega afetar a interface, acionar `$ux-ui` para revisar a jornada implementada no ambiente de testes, usando os critérios do PRD. Corrigir achados no escopo e repetir a revisão de UX/UI e as verificações afetadas antes de reintegrar. Registrar a versão revisada, os cenários e as evidências para o Validation Report.
+
+Em seguida, executar `$security-review` e `$observability-review`, nesta ordem.
 
 ## Etapa 13 — Reintegração na Main
 
 Executar `$reintegrar-main`. A entrega deve estar em `main` e `origin/main`. Pendências externas ao escopo não bloqueiam a etapa, mas ficam fora do commit e constam no relatório final.
+
+Se a integração mudar a experiência validada, repetir `$ux-ui` e os testes afetados no candidato final antes de enviar a `main`.
 
 ## Etapa 14 — Validation Report
 
@@ -157,6 +163,8 @@ Intent atendida, PRD atendido, impactos avaliados, ADR criado quando necessário
 ---
 
 ## Matriz de Decisão
+
+As duas chamadas de `$ux-ui` também se aplicam aos caminhos simplificados quando houver impacto na interface. Elaborar o PRD com `$ux-ui` mesmo quando a sequência resumida não listar o documento. Acionar `$ux-ui` novamente após os testes e a Implementation Review, quando exigida, antes da reintegração.
 
 ### Bug pequeno / correção pontual
 

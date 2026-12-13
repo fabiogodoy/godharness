@@ -60,6 +60,7 @@ Na primeira execução ele não conhece nada sobre a aplicação — isso é res
 └── skills/
     ├── bootstrap-project/
     ├── orchestrator/
+    ├── ux-ui/
     ├── ub-mode/
     ├── grill-me/
     ├── grilling/
@@ -116,7 +117,7 @@ ENTENDIMENTO ($grilling / $grill-me)
   ↓
 INTENT ($create-intent)
   ↓
-PRD ($create-prd)
+PRD ($create-prd, com $ux-ui antes de fechar quando houver impacto na interface)
   ↓
 IMPACT ANALYSIS ($impact-analysis)
   ↓
@@ -132,6 +133,8 @@ TESTES ($generate-tests)
   ↓
 IMPLEMENTATION REVIEW ($implementation-review)
   ↓
+REVISÃO DA INTERFACE IMPLEMENTADA ($ux-ui, quando aplicável)
+  ↓
 SECURITY REVIEW ($security-review)
   ↓
 OBSERVABILITY REVIEW ($observability-review)
@@ -144,6 +147,14 @@ ENTREGA
 ```
 
 Para bugs pequenos e correções operacionais de baixo risco, `$orchestrator` define uma Matriz de Decisão com um caminho simplificado — o rigor é proporcional ao risco, não burocracia por burocracia.
+
+### UX/UI em alterações de interface
+
+Use a skill local [`$ux-ui`](.agents/skills/ux-ui/SKILL.md) no fluxo completo e no simplificado sempre que a entrega criar ou alterar uma interface web ou mobile. Isso inclui alterações no backend que mudem o que a pessoa vê ou faz na interface.
+
+1. **Durante o PRD.** Acione a skill antes de fechar o PRD. Registre as decisões e os critérios de aceite sobre jornada, navegação, componentes, estados, responsividade e acessibilidade conforme o escopo.
+2. **Após os testes.** Acione a skill novamente depois da Implementation Review, quando esta for exigida, e antes da reintegração. Percorra a jornada implementada no ambiente de testes a partir do perfil e ponto de entrada definidos no PRD. Corrija os achados do escopo e repita a revisão de UX/UI e os testes e revisões afetados. Se a integração mudar a experiência validada, repita a conferência no candidato final.
+3. **Na validação final.** Registre versão, telas ou rotas, cenários, achados, correções e evidências. Revisão pendente, achado em aberto no escopo ou evidência insuficiente impede a aprovação.
 
 ---
 

@@ -172,6 +172,10 @@ Executados? Sim / Não — Resultado.
 
 Links ou caminhos.
 
+## Revisão de UX/UI (quando aplicável)
+
+Registrar a versão revisada, o ambiente, as telas ou rotas, o perfil e os cenários percorridos. Vincular aos critérios do PRD e indicar achados, correções, evidências da nova revisão e testes afetados. Incluir a conferência do candidato final se a reintegração alterou a experiência.
+
 ---
 
 # Build

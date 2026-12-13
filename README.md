@@ -29,7 +29,8 @@ flowchart TD
     D --> E["✅ project-status.md → bootstrap: done"]
     B -- "sim" --> E
     E --> F["🧭 $orchestrator coordena<br/>toda entrega nova"]
-    F --> G["Intent → PRD → Impact Analysis<br/>→ Reviews → Implementação → Testes<br/>→ Reintegração → Validation Report"]
+    F --> G["Intent → PRD (com $ux-ui quando aplicável)<br/>→ Impact Analysis → Reviews → Implementação"]
+    G --> H["Testes → Revisão técnica → Revisão $ux-ui (quando aplicável)<br/>→ Reintegração → Validation Report"]
 ```
 
 Nenhuma outra skill roda antes do bootstrap. É a "Regra Zero" de `AGENTS.md`: se `.ai/context/project-status.md` disser `bootstrap: pending`, o agente só pode fazer uma coisa — rodar `$bootstrap-project`.
@@ -76,6 +77,7 @@ CLAUDE.md                      # ponteiro para AGENTS.md (compat. Claude Code)
 .agents/skills/                # skills invocáveis pelo agente ($nome-da-skill)
 ├── bootstrap-project/         # entrevista inicial — cria o contexto do zero
 ├── orchestrator/              # coordena o fluxo completo ponta a ponta
+├── ux-ui/                     # especifica e revisa jornadas de interface
 ├── ub-mode/                   # padrões aplicados ao escrever e revisar código
 ├── create-intent/  create-prd/  impact-analysis/
 ├── architecture-review/  business-review/
@@ -95,20 +97,31 @@ scripts/governance-audit.sh    # audita a consistência da governança do repo
 flowchart LR
     I["💡 Ideia"] --> U["🗣️ Entendimento<br/>$grilling / $grill-me"]
     U --> INT["📄 Intent<br/>$create-intent"]
-    INT --> PRD["📋 PRD<br/>$create-prd"]
+    INT --> PRD["📋 PRD<br/>$create-prd + $ux-ui quando aplicável"]
     PRD --> IA["🔍 Impact Analysis<br/>$impact-analysis"]
     IA --> AR["🏛️ Architecture Review"]
     AR --> BR["💰 Business Review"]
     BR --> TK["🎫 Tickets<br/>$to-tickets (se necessário)"]
     TK --> IMPL["⚙️ Implementação<br/>$ub-mode"]
     IMPL --> T["🧪 Testes<br/>$generate-tests"]
-    T --> REV["👀 Implementation /<br/>Security / Observability Review"]
+    T --> IR["👀 Implementation Review"]
+    IR --> UX["🎨 Revisão da interface implementada<br/>$ux-ui quando aplicável"]
+    UX --> REV["🔒 Security / Observability Review"]
     REV --> MAIN["🔀 Reintegração na main<br/>$reintegrar-main"]
     MAIN --> VAL["✅ Validation Report<br/>$validate-delivery"]
     VAL --> D["🚀 Entrega"]
 ```
 
 Para bugs pequenos e correções de baixo risco, `$orchestrator` define uma **matriz de decisão** com um caminho simplificado (Intent leve → PRD leve → implementação → testes → validação) — o rigor é proporcional ao risco, não burocracia por burocracia.
+
+### UX/UI durante o PRD e após os testes
+
+Em mudanças que afetam interfaces web ou mobile, inclusive por alterações no backend, o fluxo completo e o simplificado usam [`$ux-ui`](.agents/skills/ux-ui/SKILL.md) em dois momentos.
+
+1. **Antes de fechar o PRD.** Defina jornada, navegação, estados, responsividade e acessibilidade conforme o escopo. Registre as decisões e os critérios de aceite no PRD.
+2. **Após os testes.** Percorra a jornada implementada no ambiente de testes, depois da revisão de implementação quando exigida e antes da reintegração. Corrija os achados do escopo, repita a revisão e os testes afetados e registre as evidências no Validation Report.
+
+A skill faz parte do repositório e inclui guias de padrões e verificação. O catálogo Assan é opcional.
 
 ## Padrões de escrita de código: ub-mode
 
@@ -152,6 +165,7 @@ Alguns princípios que o harness impõe em `AGENTS.md`:
 |---|---|
 | `$bootstrap-project` | Entrevista inicial — transforma o balão vazio no contexto real do projeto |
 | `$orchestrator` | Coordena o fluxo completo, do entendimento à validação final |
+| `$ux-ui` | Especifica a experiência no PRD e verifica a interface implementada após os testes |
 | `$ub-mode` | Padrões para escrever/alterar código e verificar testes, refatoração e gates na revisão |
 | `$grill-me` / `$grilling` † | Entrevista relâmpago em rodadas para qualquer decisão a esclarecer |
 | `$domain-modeling` † | Glossário de domínio (`CONTEXT.md`) e ADRs leves |

@@ -74,6 +74,8 @@ Avaliar obrigatoriamente: performance, segurança, observabilidade, compatibilid
 
 Fluxo principal (passo a passo), fluxos alternativos, casos de erro.
 
+Se a entrega afetar uma interface web ou mobile, acionar `$ux-ui` antes de fechar o PRD. Registrar na seção de UX / Interface as decisões de jornada, navegação, componentes, estados, responsividade e acessibilidade pertinentes, com critérios verificáveis para a revisão pós-testes.
+
 ### Etapa 8 — Sistemas/Módulos Impactados
 
 Conferir contra `.ai/context/architecture.md` e marcar todos os afetados.
